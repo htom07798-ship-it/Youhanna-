@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#300d1b">
+<title>جواب لميرنا ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% 15%,#69243b 0,#3b1022 42%,#1b0912 100%);color:#f8e9d9;font-family:Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:26px 16px}
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.stars span{position:absolute;color:#f7d9b0;opacity:.65;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.65)}}
+.wrap{width:min(100%,520px);text-align:center;position:relative;z-index:1}
+.kicker{letter-spacing:2px;color:#e6bd8a;margin-bottom:20px;font-size:14px}
+h1{font-size:clamp(27px,7vw,39px);margin:0 0 12px;color:#ffe7d2}
+.sub{color:#e8c7c9;margin:0 0 28px}
+.envelope{width:min(82vw,340px);height:220px;margin:0 auto 22px;position:relative;cursor:pointer;border:0;background:transparent;display:block;padding:0;filter:drop-shadow(0 18px 22px #10050b88)}
+.env-body{position:absolute;inset:30px 0 0;background:linear-gradient(145deg,#f7e9d2,#dfc6a8);border-radius:8px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;top:30px;left:0;width:100%;height:130px;background:linear-gradient(145deg,#b94b65,#7d203b);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.seal{position:absolute;z-index:4;top:92px;left:50%;transform:translateX(-50%);font-size:35px}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.tap{font-size:15px;color:#f1d5bd;margin-bottom:24px}
+.letter{display:none;text-align:right;background:#f8efdf;color:#542b31;border:7px double #d8c9b2;border-radius:5px;padding:30px 25px 25px;box-shadow:0 18px 45px #09030888;line-height:2.05;animation:rise .8s ease}
+.letter.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.letter h2{text-align:center;color:#76283e;font-size:30px;margin:0 0 18px}
+.letter p{font-size:19px;margin:0 0 17px}
+.sign{text-align:center;color:#76283e;font-size:24px;font-weight:bold;margin-top:25px}
+.again{display:none;margin:18px auto 0;border:1px solid #e8c2b1;border-radius:30px;background:#ffffff12;color:#ffe9df;padding:10px 22px;font-size:14px}
+.again.show{display:block}
+.footer{margin-top:25px;color:#d7aeb8;font-size:13px}
+.heart{position:fixed;bottom:-30px;color:#f2a8bb;opacity:.6;animation:float 8s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true">
+<span style="top:12%;left:13%">✦</span><span style="top:28%;left:82%;animation-delay:1s">✧</span>
+<span style="top:68%;left:9%;animation-delay:2s">✦</span><span style="top:78%;left:88%;animation-delay:.5s">✧</span>
+<span style="top:45%;left:92%;animation-delay:1.4s">✦</span>
+</div>
+<main class="wrap">
+  <div class="kicker">هدية صغيرة من القلب</div>
+  <h1>إلى ميرنا ❤️</h1>
+  <p class="sub">في جواب مخصوص مستنيكي...</p>
+  <button class="envelope" id="open" aria-label="افتحي الجواب">
+    <span class="env-body"></span><span class="env-flap"></span><span class="seal">♥</span>
+  </button>
+  <div class="tap" id="tap">اضغطي على الظرف وافتحي جوابك 💌</div>
+  <article class="letter" id="letter">
+    <h2>ميرنا</h2>
+    <p>السنة دي جريت بسرعة، بس أحلى ما فيها إنك كنتي فيها.</p>
+    <p>شكرًا على كل خروجة، وكل ضحكة، وعلى كل مرة قلتيلي «هتعدي»... ووعدت.</p>
+    <p>السنة الجاية عندي ليها خطط كتير، وإنتي في كل واحدة منهم.</p>
+    <div class="sign">يوحنا ❤️</div>
+  </article>
+  <button class="again" id="again">اقفلي الجواب وافتحيه تاني</button>
+  <div class="footer">اتعملت مخصوص ليكي بكل حب ✨</div>
+</main>
+<script>
+const envelope=document.getElementById('open'), letter=document.getElementById('letter');
+const tap=document.getElementById('tap'), again=document.getElementById('again');
+envelope.addEventListener('click',()=>{
+  envelope.classList.add('open'); letter.classList.add('show');
+  tap.style.display='none'; again.classList.add('show');
+});
+again.addEventListener('click',()=>{
+  envelope.classList.remove('open'); letter.classList.remove('show');
+  tap.style.display='block'; again.classList.remove('show');
+});
+for(let i=0;i<14;i++){
+  const h=document.createElement('span'); h.className='heart'; h.textContent=i%2?'♥':'❤';
+  h.style.left=(Math.random()*100)+'%'; h.style.fontSize=(13+Math.random()*17)+'px';
+  h.style.animationDelay=(Math.random()*8)+'s'; h.style.animationDuration=(7+Math.random()*6)+'s';
+  document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
